@@ -1,0 +1,62 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+
+public class StarsManager : MonoBehaviour
+{
+    public static StarsManager Instance { get; private set; }
+   public TMP_Text healthText;
+
+    [Header("敌人战斗参数")]
+    public int enemyDamage = 1;
+    public float enemyWeaponRange = 0.5f;
+    public float enemyKnockbackForce = 5f;
+    public float enemyStunTime = 0.5f;
+
+    [Header("玩家战斗参数")]
+    public float playerAttackCooldown = 2f;
+    public float playerAttackRange = 1f;
+    public int playerAttackDamage = 1;
+    public float playerAttackForce = 5f;
+    public float playerStunTime = 0.5f;
+
+    [Header("生命值")]
+    public int playerMaxHealth = 3;
+    public int enemyMaxHealth = 3;
+
+    [Header("运行时状态")]
+    public int playerCurrentHealth = 3;//玩家当前生命值（运行时变化）
+
+    [Header("移动参数")]
+    public float playerSpeed = 20f;
+    public float enemySpeed = 3f;
+    public float enemyAttackRange = 2f;
+
+    [Header("玩家技能参数")]
+    public int zhiliaoshuliang = 0;
+    public float zhiliaocooldown = 3f;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+            Destroy(gameObject);
+    }
+    public void UpdateMaxHealthText(int amount)
+    {
+        playerMaxHealth += amount;
+        healthText.text = "HP" + playerCurrentHealth + "/" + playerMaxHealth;
+    }
+    public void UpdateAttack(int amount)
+    {
+        playerAttackDamage += amount;
+    }
+    public void Updatezhiliaoshuliang(int amount)
+    {
+        zhiliaoshuliang += amount;
+    }
+}
