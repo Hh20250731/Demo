@@ -1,18 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;   
 
 public class enemy_health : MonoBehaviour
 {
     public int currentheath;
     public int expReward = 3;
-    public delegate void enemyDefeated(int exp);
-    public static event enemyDefeated OnEnemyDefeated;
+  //  public delegate void enemyDefeated(int exp);
+    public static event Action<int> OnEnemyDefeated;
     public ExpManager expManager; // Reference to the ExpManager script
 
    private void Start()
     {
-        currentheath = StarsManager.Instance.enemyMaxHealth;
+        currentheath = StarsManager.Instance.enemyMaxHealth; 
 
     }
     private void OnEnable()

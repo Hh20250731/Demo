@@ -6,7 +6,7 @@ public class skillui : MonoBehaviour
 {
     public bool isSkillOpen;
     public CanvasGroup canvasGroup;
-    public statasui statasui;
+    public StarsUi statsUi;
 
     private void Start()
     {
@@ -20,7 +20,7 @@ public class skillui : MonoBehaviour
         if (Input.GetButtonDown("openSkill"))
         {
 
-            if (isSkillOpen == false&&statasui.isStatsOpen == false)
+            if (isSkillOpen == false&&statsUi.isStatsOpen == false)
             {
                 Time.timeScale = 0f;
                 canvasGroup.alpha = 1f;

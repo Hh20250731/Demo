@@ -35,12 +35,12 @@ public class playermove : MonoBehaviour
             Flip();
         }        
     }
-        public void Flip()//翻转
+        public void Flip()//翻转函数
     {
        
-        Vector3 scale = transform.localScale;
+        Vector3 scale = transform.localScale;//获取当前物体的缩放值
         scale.x *= -1;
-        transform.localScale = scale;
+        transform.localScale = scale;//将缩放值赋给物体，实现翻转
     }
      public void knockback(Transform enemy, float Force, float stunTime)//击退函数
      {

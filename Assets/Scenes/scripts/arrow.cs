@@ -12,7 +12,7 @@ public class arrow : MonoBehaviour
     public LayerMask enemyLayer;
     public LayerMask obstacleLayer;
     public SpriteRenderer spriteRenderer;
-    public Sprite arrowSprite;
+   // public Sprite arrowSprite;
     public float arrowForce;
     public float arrowStunTime;
 
@@ -45,9 +45,9 @@ public class arrow : MonoBehaviour
     {
         // 先停住物理、关掉碰撞器，否则箭矢会被碰撞冲量弹开、还会继续推挤目标
         rb.velocity = Vector2.zero;
-        rb.isKinematic = true;
-        GetComponent<Collider2D>().enabled = false;
-        spriteRenderer.sprite = arrowSprite;
+        rb.isKinematic = true;//停止物理模拟
+        GetComponent<Collider2D>().enabled = false;//关闭碰撞器,防止箭矢之间碰撞
+        //spriteRenderer.sprite = arrowSprite;
         transform.SetParent(target);
     }
 }

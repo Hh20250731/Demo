@@ -11,10 +11,6 @@ public class player_Bow : MonoBehaviour//monoBehavioir继承object
     private float timer;
     public LayerMask enemyLayers;
    
-
-
-
-
     void Update()
     {
         timer -= Time.deltaTime;
