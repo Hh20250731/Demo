@@ -1,13 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// 为了不和其他碰撞重合，给玩家攻击范围圈加了一个触发器碰撞器
+/// </summary>
 public class findbox : MonoBehaviour
 {
-    // 玩家是否在攻击范围内（由触发器检测）
     public bool isPlayerInRange { get; private set; }
 
-    private void OnTriggerEnter2D(Collider2D collision)//玩家进入攻击范围
+    private void OnTriggerEnter2D(Collider2D collision)//OnTriggerEnter2D和OncollisionEnter2D的区别是前者是触发器碰撞器，后者是普通碰撞器
     {
         if (collision.CompareTag("Player"))
         {

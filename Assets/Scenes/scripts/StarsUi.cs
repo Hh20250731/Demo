@@ -7,27 +7,39 @@ public class StarsUi : MonoBehaviour
     public CanvasGroup canvasGroup;
     public bool isStatsOpen;
     public skillui skillui;
+    public ShopOpen shopOpen;
 
     private void Start()
     {
         UpdateAllsarts();
         isStatsOpen = false;
+
+        if (skillui == null)
+        {
+            skillui = FindObjectOfType<skillui>(true);
+        }
     }
 
     private void Update()
     {
         if (Input.GetButtonDown("openStats"))
         {
-            if (isStatsOpen == false && skillui.isSkillOpen == false)
+            if ( skillui.isSkillOpen == true)
+                return;
+            if(shopOpen.isShopOpen == true)
+                return;
+            if (isStatsOpen == false)
             {
                 Time.timeScale = 0f;
                 canvasGroup.alpha = 1f;
                 isStatsOpen = true;
+                canvasGroup.blocksRaycasts = true;
             }
             else if (isStatsOpen == true)
             {
                 canvasGroup.alpha = 0f;
                 isStatsOpen = false;
+                canvasGroup.blocksRaycasts = false;
                 Time.timeScale = 1f;
             }
         }
@@ -49,7 +61,7 @@ public class StarsUi : MonoBehaviour
 
     public void UpdateAttakSpeed()
     {
-        startslot[3].GetComponentInChildren<TMP_Text>().text = "近战攻速:s" + (1.1f -StarsManager.Instance.playerAttackCooldown);
+        startslot[3].GetComponentInChildren<TMP_Text>().text = "近战攻速:" + (1.1f -StarsManager.Instance.playerAttackCooldown);
     }
 
     public void UpdateAllsarts()

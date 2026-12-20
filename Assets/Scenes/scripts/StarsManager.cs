@@ -42,10 +42,10 @@ public class StarsManager : MonoBehaviour
     {
         if (Instance == null)
         {
-            Instance = this;
+            Instance = this;//把自己赋值给静态属性 Instance，这样其他类就可以通过 StarsManager.Instance 访问这个实例
         }
         else
-            Destroy(gameObject);
+            Destroy(gameObject);//
     }
     public void UpdateMaxHealthText(int amount)
     {
@@ -65,7 +65,10 @@ public class StarsManager : MonoBehaviour
     public void UpdateCurrentHealthText(int amount)
     {
         playerCurrentHealth += amount;
+        if (playerCurrentHealth >= playerMaxHealth)
+            playerCurrentHealth = playerMaxHealth;
         healthText.text = "HP" + playerCurrentHealth + "/" + playerMaxHealth;
+       
     }
     public void UpdateSpeed(int amount)
     {
@@ -74,7 +77,7 @@ public class StarsManager : MonoBehaviour
     }
     public void UpdateAttackCooldown(int amount)
     {
-        playerAttackCooldown += amount;
+        playerAttackCooldown -= amount;
         RefreshStatsUi();
     }
 

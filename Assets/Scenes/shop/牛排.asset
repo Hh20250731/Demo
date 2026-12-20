@@ -10,16 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 254da9b26edfaf942b163e74fd76d44e, type: 3}
-  m_Name: chuizi
+  m_Name: "\u725B\u6392"
   m_EditorClassIdentifier: 
-  itemName: "\u9524\u5B50"
-  itemIcon: {fileID: 21300000, guid: 07c89957128bc4ba0a41c65084c2a7aa, type: 3}
-  itemDescription: "\u7528\u4E8E\u4FEE\u590D\u5EFA\u7B51\n"
+  itemName: "\u725B\u8089"
+  itemIcon: {fileID: 21300000, guid: 62313ece0d2b24d4b8ed533864e8c5c8, type: 3}
+  itemDescription: "\u53EF\u4EE5\u6062\u590D\u751F\u547D\u503C"
   isGold: 0
-  stackSize: 1
+  stackSize: 3
+  price: 8
   MaxHealth: 0
-  CurrentHealth: 0
+  CurrentHealth: 2
   Speed: 0
-  Attack: 0
+  Attack: 1
   AttackSpeed: 0
   duration: 0

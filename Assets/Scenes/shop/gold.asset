@@ -17,6 +17,7 @@ MonoBehaviour:
   itemDescription: gold
   isGold: 1
   stackSize: 0
+  price: 0
   MaxHealth: 0
   CurrentHealth: 0
   Speed: 0

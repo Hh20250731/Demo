@@ -36,7 +36,7 @@ public class SkillTreeManager : MonoBehaviour
             skillSlot.UpgradeSkill();
         }
     }
-    public void AddPoints(int points)//加点文本
+    public void AddPoints(int points)//通过事件广播来传入参数
     {
         availablePoints += points;
         pointsText.text = " Points:" + availablePoints.ToString();

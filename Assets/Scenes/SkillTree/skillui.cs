@@ -7,20 +7,29 @@ public class skillui : MonoBehaviour
     public bool isSkillOpen;
     public CanvasGroup canvasGroup;
     public StarsUi statsUi;
+    public ShopOpen shopOpen;
 
     private void Start()
     {
-    
+
         isSkillOpen = false;
 
+        if (statsUi == null)
+        {
+            statsUi = FindObjectOfType<StarsUi>(true);
+        }
     }
     private void Update()
     {
 
         if (Input.GetButtonDown("openSkill"))
         {
+            if(statsUi.isStatsOpen == true)
+                return;
+            if (shopOpen.isShopOpen == true)
+                return;
 
-            if (isSkillOpen == false&&statsUi.isStatsOpen == false)
+            if (isSkillOpen == false )
             {
                 Time.timeScale = 0f;
                 canvasGroup.alpha = 1f;

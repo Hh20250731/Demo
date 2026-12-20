@@ -24,7 +24,7 @@ public class ExpManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.M))
         {
             GainExp(10);
         }
@@ -45,7 +45,7 @@ public class ExpManager : MonoBehaviour
         Level++;
         currentExp -= expToNextLevel;
         expToNextLevel=Mathf.RoundToInt(expToNextLevel * expToLevelSpeed);
-        OnLevelUp?.Invoke(1);
+        OnLevelUp?.Invoke(1);//发出广播，方便其他脚本监听升级事件做出相应的处理
     }
     public void UpdateExpUI()
     {

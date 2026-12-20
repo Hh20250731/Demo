@@ -3,22 +3,27 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.EventSystems;
 
 public class ItemSlot : MonoBehaviour
 {
    public ItemSo itemSo;
-   public int quantity;
+    public int quantity;
    public Image itemImage;
    public TMP_Text quantityText;
    public InventoryManager inventoryManager;//用于在背包界面持有物品，方便把拾取的道具加入背包
+    
 
-private void Awake()
+
+    private void Awake()
     {
         inventoryManager = GetComponentInParent<InventoryManager>();
+       
         UpdateUI();//空槽位在开始时隐藏图标
     }
+  
 
-public void UpdateUI()
+    public void UpdateUI()
     {
         bool hasItem = itemSo != null;//通过判断itemSo是否为null，确定槽位是否有物品
         if (hasItem)
@@ -37,5 +42,6 @@ public void UpdateUI()
             itemImage.gameObject.SetActive(false);
         }
     }
-   
+
+    
 }

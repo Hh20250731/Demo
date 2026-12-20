@@ -10,14 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 254da9b26edfaf942b163e74fd76d44e, type: 3}
-  m_Name: axe
+  m_Name: "\u9762\u5305"
   m_EditorClassIdentifier: 
-  itemName: axe
-  itemIcon: {fileID: 21300000, guid: 49df2e0fb77954f0aa56465bfe992c16, type: 3}
-  itemDescription: "\u53EF\u4EE5\u780D\u6811\uFF0C\u4E5F\u53EF\u4EE5\u780D\u4EBA"
+  itemName: "\u9762\u5305"
+  itemIcon: {fileID: 21300000, guid: be1c8e9e4317d9548a735f7f8d5d3388, type: 3}
+  itemDescription: 
   isGold: 0
+  stackSize: 3
+  price: 2
   MaxHealth: 0
-  CurrentHealth: 0
+  CurrentHealth: 1
   Speed: 0
   Attack: 0
   AttackSpeed: 0
