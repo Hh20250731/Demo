@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class PlayerMove : MonoBehaviour
 {
@@ -10,11 +11,12 @@ public class PlayerMove : MonoBehaviour
     public float vertical;
     private bool isknockback;
     public float stunTime=0.5f;
-    public PlayerCombat PlayerCombat;
+    [FormerlySerializedAs("player_combat")]
+    public PlayerCombat playerCombat;
     private void Update()
     {
         if (Input.GetButtonDown("slash"))
-            PlayerCombat.Attack();
+            playerCombat.Attack();
     }
     void FixedUpdate()
     {
