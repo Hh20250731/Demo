@@ -270,4 +270,5 @@ Thumbs.db
 # 忽略根目录下除 .gitignore 外的所有内容
 /*
 !/.gitignore
+!/README.md
 !/Assets/

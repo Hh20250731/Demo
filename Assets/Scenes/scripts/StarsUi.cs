@@ -3,7 +3,7 @@ using TMPro;
 
 public class StarsUi : MonoBehaviour
 {
-    public GameObject[] startslot;//´æ·ÅËùÓĞÊôĞÔ²ÛÎ»µÄÊı×é
+    public GameObject[] startslot;//å­˜æ”¾æ‰€æœ‰å±æ€§æ§½ä½çš„æ•°ç»„
     public CanvasGroup canvasGroup;
     public bool isStatsOpen;
     public skillui skillui;
@@ -47,21 +47,21 @@ public class StarsUi : MonoBehaviour
 
     public void UpdateDamage()
     {
-        startslot[0].GetComponentInChildren<TMP_Text>().text = "¹¥»÷Á¦:" + StarsManager.Instance.playerAttackDamage;//ÄÃµ½×ÓÀà£¬TMP_Text×é¼ş£¬ĞŞ¸ÄÎÄ±¾ÄÚÈİ
+        startslot[0].GetComponentInChildren<TMP_Text>().text = "æ”»å‡»åŠ›:" + StarsManager.Instance.playerAttackDamage;//æ‹¿åˆ°å­ç±»ï¼ŒTMP_Textç»„ä»¶ï¼Œä¿®æ”¹æ–‡æœ¬å†…å®¹
     }
 
     public void UpdateSpeed()
     {
-        startslot[1].GetComponentInChildren<TMP_Text>().text = "ËÙ¶È:" + StarsManager.Instance.playerSpeed;
+        startslot[1].GetComponentInChildren<TMP_Text>().text = "é€Ÿåº¦:" + StarsManager.Instance.playerSpeed;
     }
     public void UpdateplayerAttackRange()
     {
-        startslot[2].GetComponentInChildren<TMP_Text>().text = "¹¥»÷·¶Î§:" + StarsManager.Instance.playerAttackRange;
+        startslot[2].GetComponentInChildren<TMP_Text>().text = "æ”»å‡»èŒƒå›´:" + StarsManager.Instance.playerAttackRange;
     }
 
     public void UpdateAttakSpeed()
     {
-        startslot[3].GetComponentInChildren<TMP_Text>().text = "½üÕ½¹¥ËÙ:" + (1.1f -StarsManager.Instance.playerAttackCooldown);
+        startslot[3].GetComponentInChildren<TMP_Text>().text = "è¿‘æˆ˜æ”»é€Ÿ:" + (1.1f -StarsManager.Instance.playerAttackCooldown);
     }
 
     public void UpdateAllsarts()
