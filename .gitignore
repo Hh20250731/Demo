@@ -254,23 +254,18 @@ ehthumbs.db
 Thumbs.db
 
 # ===================================================== #
-# 只上传 Assets/Scenes 下的 shop、scripts、SkillTree 三个目录 #
+# 只上传 Assets/Scenes 下 SkillTree、shop、Inventory、scripts 的 .cs 代码 #
 # ===================================================== #
-# 忽略 Assets 下的所有内容
 /Assets/*
-# 保留 Scenes 目录本身及其 .meta
 !/Assets/Scenes/
-!/Assets/Scenes.meta
-# 忽略 Scenes 下的所有内容
 /Assets/Scenes/*
-# 保留需要的三个目录
-!/Assets/Scenes/shop/
-!/Assets/Scenes/scripts/
 !/Assets/Scenes/SkillTree/
-# 保留三个目录对应的 .meta（Unity 需要）
-!/Assets/Scenes/shop.meta
-!/Assets/Scenes/scripts.meta
-!/Assets/Scenes/SkillTree.meta
+!/Assets/Scenes/shop/
+!/Assets/Scenes/Inventory/
+!/Assets/Scenes/scripts/
+# 仅保留 .cs 代码文件，忽略 .meta、.asset 等资源
+/Assets/Scenes/*/*
+!*.cs
 
 # 忽略根目录下除 .gitignore 外的所有内容
 /*
