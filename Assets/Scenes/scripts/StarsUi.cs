@@ -6,7 +6,7 @@ public class StarsUi : MonoBehaviour
     public GameObject[] startslot;//存放所有属性槽位的数组
     public CanvasGroup canvasGroup;
     public bool isStatsOpen;
-    public skillui skillui;
+    public SkillUI SkillUI;
     public ShopOpen shopOpen;
 
     private void Start()
@@ -14,9 +14,9 @@ public class StarsUi : MonoBehaviour
         UpdateAllsarts();
         isStatsOpen = false;
 
-        if (skillui == null)
+        if (SkillUI == null)
         {
-            skillui = FindObjectOfType<skillui>(true);
+            SkillUI = FindObjectOfType<SkillUI>(true);
         }
     }
 
@@ -24,7 +24,7 @@ public class StarsUi : MonoBehaviour
     {
         if (Input.GetButtonDown("openStats"))
         {
-            if ( skillui.isSkillOpen == true)
+            if ( SkillUI.isSkillOpen == true)
                 return;
             if(shopOpen.isShopOpen == true)
                 return;

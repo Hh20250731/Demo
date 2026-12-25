@@ -2,14 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class enemy_move : MonoBehaviour
+public class EnemyMove : MonoBehaviour
 {
     private Rigidbody2D rb;
     public Transform player;
     private EnemyState enemyState;
     private Animator anim;
     private bool isAttacking = false;
-    public findbox findbox; // 引用子物体上的findbox脚本（攻击范围检测）
+    public FindBox FindBox; // 引用子物体上的findbox脚本（攻击范围检测）
 
     void Start()
     {
@@ -17,14 +17,14 @@ public class enemy_move : MonoBehaviour
         anim = GetComponent<Animator>();
 
         // 没有手动指定时，自动在子物体上查找findbox
-        if (findbox == null)
+        if (FindBox == null)
         {
-            findbox = GetComponentInChildren<findbox>();
+            FindBox = GetComponentInChildren<FindBox>();
         }
 
-        if (findbox == null)
+        if (FindBox == null)
         {
-            Debug.LogWarning("enemy_move: 没有找到findbox，请把findbox脚本挂到敌人子物体的检测碰撞器上");
+            Debug.LogWarning("EnemyMove: 没有找到findbox，请把findbox脚本挂到敌人子物体的检测碰撞器上");
         }
 
         changestart(EnemyState.Idle);
@@ -35,7 +35,7 @@ public class enemy_move : MonoBehaviour
         if (player == null) return;
 
         // 玩家是否在检测圈内（由子物体上的findbox触发器检测）
-        bool inRange = findbox != null && findbox.isPlayerInRange;
+        bool inRange = FindBox != null && FindBox.isPlayerInRange;
 
         switch (enemyState)
         {
@@ -82,7 +82,7 @@ public class enemy_move : MonoBehaviour
         if (player == null) return;
 
         // 玩家离开检测圈，回到待机（由findbox触发器检测）
-        if (findbox == null || !findbox.isPlayerInRange)
+        if (FindBox == null || !FindBox.isPlayerInRange)
         {
             changestart(EnemyState.Idle);
             return;

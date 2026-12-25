@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class enemy_combat : MonoBehaviour
+public class EnemyCombat : MonoBehaviour
 {
     public Transform attackPoint;
     public LayerMask playerLayer;
@@ -13,7 +13,7 @@ public class enemy_combat : MonoBehaviour
    //{
    //    if (collision.transform.tag == "Player")
    //    {
-   //        collision.gameObject.GetComponent<playerhealth>().changeHealth(-damage);
+   //        collision.gameObject.GetComponent<PlayerHealth>().changeHealth(-damage);
    //    }
 
 
@@ -24,8 +24,8 @@ public class enemy_combat : MonoBehaviour
 
         if (hits.Length > 0)
         {                                                                                            
-            hits[0].GetComponent<playerhealth>().changeHealth(-StarsManager.Instance.enemyDamage);//扣血
-            hits[0].GetComponent<playermove>().knockback(transform, StarsManager.Instance.enemyKnockbackForce, StarsManager.Instance.enemyStunTime);//击退
+            hits[0].GetComponent<PlayerHealth>().changeHealth(-StarsManager.Instance.enemyDamage);//扣血
+            hits[0].GetComponent<PlayerMove>().knockback(transform, StarsManager.Instance.enemyKnockbackForce, StarsManager.Instance.enemyStunTime);//击退
         }
     }
     //private void OnDrawGizmosSelected()//显示攻击范围

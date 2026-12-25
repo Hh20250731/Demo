@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// 为了不和其他碰撞重合，给玩家攻击范围圈加了一个触发器碰撞器
 /// </summary>
-public class findbox : MonoBehaviour
+public class FindBox : MonoBehaviour
 {
     public bool isPlayerInRange { get; private set; }
 

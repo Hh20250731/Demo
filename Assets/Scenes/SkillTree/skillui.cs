@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class skillui : MonoBehaviour
+public class SkillUI : MonoBehaviour
 {
     public bool isSkillOpen;
     public CanvasGroup canvasGroup;

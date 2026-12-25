@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class player_Bow : MonoBehaviour//monoBehavioir继承object
+public class PlayerBow : MonoBehaviour//monoBehavioir继承object
 {
     public Transform lanchPoint;
     public GameObject arrowPrefab;
@@ -32,8 +32,8 @@ public class player_Bow : MonoBehaviour//monoBehavioir继承object
    }
     public void shoot()
     {
-       arrow arrow = Instantiate(arrowPrefab, lanchPoint.position, Quaternion.identity).GetComponent<arrow>();//实例化箭矢,发射点，旋转恒定,拿到箭矢脚本
-        arrow.direction = arrowDirection;      
+       Arrow Arrow = Instantiate(arrowPrefab, lanchPoint.position, Quaternion.identity).GetComponent<Arrow>();//实例化箭矢,发射点，旋转恒定,拿到箭矢脚本
+        Arrow.direction = arrowDirection;      
     }
     
 }

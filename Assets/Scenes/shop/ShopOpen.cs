@@ -13,13 +13,13 @@ public class ShopOpen : MonoBehaviour
     public CanvasGroup canvasGroup;
     public bool isShopOpen=false;
     private bool isPlayerInRange;
-    public skillui skillui;
+    public SkillUI SkillUI;
     public StarsUi statsUi;
     public ShopManager shopManager;
 
     public void Update()
     {              
-       if (skillui.isSkillOpen == true)
+       if (SkillUI.isSkillOpen == true)
              return;
        if(statsUi.isStatsOpen == true)
             return;

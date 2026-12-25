@@ -5,7 +5,7 @@ public class ShopManager : MonoBehaviour
 {
    
     [SerializeField] private  List<ShopItem> shopItems;//serrializefield 是显示private变量在inspector面板的，private是为了防止其他类访问这个变量，List是一个泛型集合类，可以存储任意类型的对象，这里存储的是ShopItem类型的对象
-    [SerializeField] private shopslot[] shopSlots;
+    [SerializeField] private ShopSlot[] shopSlots;
     [SerializeField] private InventoryManager inventoryManager;
      public ShopOpen shopOpen;
    

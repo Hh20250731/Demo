@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class shanglou : MonoBehaviour
+public class FloorTransition : MonoBehaviour
 {
     public Collider2D[] bianjiemontens;
     public Collider2D[] bianjiemontenx;

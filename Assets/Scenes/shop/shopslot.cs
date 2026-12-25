@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 
-public class shopslot : MonoBehaviour, IPointerEnterHandler,IPointerExitHandler,IPointerMoveHandler
+public class ShopSlot : MonoBehaviour, IPointerEnterHandler,IPointerExitHandler,IPointerMoveHandler
 {
     public ItemSo itemSo;
     public TMP_Text itemNameText;

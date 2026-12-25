@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;   
 
-public class enemy_health : MonoBehaviour
+public class EnemyHealth : MonoBehaviour
 {
     public int currentheath;
     public int expReward = 3;
@@ -18,12 +18,12 @@ public class enemy_health : MonoBehaviour
     }
     private void OnEnable()
     {
-        enemy_health.OnEnemyDefeated += expManager.GainExp;
+        EnemyHealth.OnEnemyDefeated += expManager.GainExp;
     }
 
     private void OnDisable()
     {
-        enemy_health.OnEnemyDefeated -= expManager.GainExp;//加减事件
+        EnemyHealth.OnEnemyDefeated -= expManager.GainExp;//加减事件
     }
     public void changeHealth(int amount)
     {

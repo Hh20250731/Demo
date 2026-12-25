@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class arrow : MonoBehaviour
+public class Arrow : MonoBehaviour
 {
     public Rigidbody2D rb;
     public Vector2 direction= new Vector2(1, 0);
@@ -31,8 +31,8 @@ public class arrow : MonoBehaviour
     {
         if ((enemyLayer.value & (1 << colision.gameObject.layer)) > 0)//把数字1二进制左移6位，得到64，enemyLayer.value是64，64&64=64>0,说明碰撞的物体是敌人
         {
-            colision.gameObject.GetComponent<enemy_health>().changeHealth(-damage);
-            colision.gameObject.GetComponent<enemy_knockback>().knockback(transform,arrowForce,arrowStunTime );
+            colision.gameObject.GetComponent<EnemyHealth>().changeHealth(-damage);
+            colision.gameObject.GetComponent<EnemyKnockback>().knockback(transform,arrowForce,arrowStunTime );
             fuzhuo(colision.gameObject.transform);
         }
         else if ((obstacleLayer.value & (1 << colision.gameObject.layer)) > 0)

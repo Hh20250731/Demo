@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-public class playermove : MonoBehaviour
+public class PlayerMove : MonoBehaviour
 {
     public Rigidbody2D rb;
     public Animator anim;
@@ -11,11 +11,11 @@ public class playermove : MonoBehaviour
     public float vertical;
     private bool isknockback;
     public float stunTime=0.5f;
-    public player_combat player_combat;//引用攻击脚本
+    public PlayerCombat PlayerCombat;//引用攻击脚本
     private void Update()
     {
         if (Input.GetButtonDown("slash"))
-            player_combat.Attack();
+            PlayerCombat.Attack();
     }
     void FixedUpdate()
     {

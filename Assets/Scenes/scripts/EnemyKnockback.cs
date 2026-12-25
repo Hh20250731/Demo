@@ -2,16 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class enemy_knockback : MonoBehaviour//敌人受击击退脚本
+public class EnemyKnockback : MonoBehaviour//敌人受击击退脚本
 {
     private Rigidbody2D rb;
-    private enemy_move enemyMove;
+    private EnemyMove enemyMove;
    // private bool isknockback;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        enemyMove = GetComponent<enemy_move>();
+        enemyMove = GetComponent<EnemyMove>();
     }
 
     public void knockback(Transform enemy, float Force, float stunTime)//敌人位置，击退力度，击退时间

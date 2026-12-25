@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-public class playerhealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour
 {
     public TMP_Text healthText;
     public Animator healthanimotion;
