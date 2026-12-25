@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using TMPro;
 
 public class StarsUi : MonoBehaviour
 {
-    public GameObject[] startslot;//存放所有属性槽位的数组
+    [FormerlySerializedAs("startslot")]
+    public GameObject[] StatSlots;//存放所有属性槽位的数组
     public CanvasGroup canvasGroup;
     public bool isStatsOpen;
     public SkillUI SkillUI;
@@ -11,7 +13,7 @@ public class StarsUi : MonoBehaviour
 
     private void Start()
     {
-        UpdateAllsarts();
+        UpdateAllStats();
         isStatsOpen = false;
 
         if (SkillUI == null)
@@ -47,24 +49,24 @@ public class StarsUi : MonoBehaviour
 
     public void UpdateDamage()
     {
-        startslot[0].GetComponentInChildren<TMP_Text>().text = "攻击力:" + StarsManager.Instance.playerAttackDamage;//拿到子类，TMP_Text组件，修改文本内容
+        StatSlots[0].GetComponentInChildren<TMP_Text>().text = "攻击力:" + StarsManager.Instance.playerAttackDamage;//拿到子类，TMP_Text组件，修改文本内容
     }
 
     public void UpdateSpeed()
     {
-        startslot[1].GetComponentInChildren<TMP_Text>().text = "速度:" + StarsManager.Instance.playerSpeed;
+        StatSlots[1].GetComponentInChildren<TMP_Text>().text = "速度:" + StarsManager.Instance.playerSpeed;
     }
     public void UpdateplayerAttackRange()
     {
-        startslot[2].GetComponentInChildren<TMP_Text>().text = "攻击范围:" + StarsManager.Instance.playerAttackRange;
+        StatSlots[2].GetComponentInChildren<TMP_Text>().text = "攻击范围:" + StarsManager.Instance.playerAttackRange;
     }
 
     public void UpdateAttakSpeed()
     {
-        startslot[3].GetComponentInChildren<TMP_Text>().text = "近战攻速:" + (1.1f -StarsManager.Instance.playerAttackCooldown);
+        StatSlots[3].GetComponentInChildren<TMP_Text>().text = "近战攻速:" + (1.1f -StarsManager.Instance.playerAttackCooldown);
     }
 
-    public void UpdateAllsarts()
+    public void UpdateAllStats()
     {
         UpdateDamage();
         UpdateSpeed();

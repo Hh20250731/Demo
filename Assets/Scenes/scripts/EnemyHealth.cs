@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using System;   
 
 public class EnemyHealth : MonoBehaviour
 {
-    public int currentheath;
+    [FormerlySerializedAs("currentheath")]
+    public int CurrentHealth;
     public int expReward = 3;
   //  public delegate void enemyDefeated(int exp);
     public static event Action<int> OnEnemyDefeated;
@@ -13,7 +15,7 @@ public class EnemyHealth : MonoBehaviour
 
    private void Start()
     {
-        currentheath = StarsManager.Instance.enemyMaxHealth; 
+        CurrentHealth = StarsManager.Instance.enemyMaxHealth; 
 
     }
     private void OnEnable()
@@ -28,12 +30,12 @@ public class EnemyHealth : MonoBehaviour
     public void changeHealth(int amount)
     {
 
-        currentheath += amount;
-        if (currentheath > StarsManager.Instance.enemyMaxHealth)
+        CurrentHealth += amount;
+        if (CurrentHealth > StarsManager.Instance.enemyMaxHealth)
         {
-            currentheath = StarsManager.Instance.enemyMaxHealth;
+            CurrentHealth = StarsManager.Instance.enemyMaxHealth;
         }
-        if (currentheath <= 0)
+        if (CurrentHealth <= 0)
         {
             OnEnemyDefeated?.Invoke(expReward);
             gameObject.SetActive(false);

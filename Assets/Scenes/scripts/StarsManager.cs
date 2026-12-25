@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using TMPro;
 
 public class StarsManager : MonoBehaviour
@@ -35,8 +36,10 @@ public class StarsManager : MonoBehaviour
     public float enemyAttackRange = 2f;
 
     [Header("玩家技能参数")]
-    public int zhiliaoshuliang = 0;
-    public float zhiliaocooldown = 3f;
+    [FormerlySerializedAs("zhiliaoshuliang")]
+    public int HealAmount = 0;
+    [FormerlySerializedAs("zhiliaocooldown")]
+    public float HealCooldown = 3f;
 
     private void Awake()
     {
@@ -58,9 +61,9 @@ public class StarsManager : MonoBehaviour
         playerAttackDamage += amount;
         RefreshStatsUi();
     }
-    public void Updatezhiliaoshuliang(int amount)
+    public void UpdateHealAmount(int amount)
     {
-        zhiliaoshuliang += amount;
+        HealAmount += amount;
     }
     public void UpdateCurrentHealthText(int amount)
     {
@@ -84,6 +87,6 @@ public class StarsManager : MonoBehaviour
     private void RefreshStatsUi()
     {
         if (statsUi != null)
-            statsUi.UpdateAllsarts();
+            statsUi.UpdateAllStats();
     }
 }

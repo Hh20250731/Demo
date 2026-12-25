@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class PlayerBow : MonoBehaviour//monoBehavioir继承object
 {
-    public Transform lanchPoint;
+    [FormerlySerializedAs("lanchPoint")]
+    public Transform LaunchPoint;
     public GameObject arrowPrefab;
     private Vector2 arrowDirection;
     public float arrowCooldown;
@@ -23,16 +25,16 @@ public class PlayerBow : MonoBehaviour//monoBehavioir继承object
     }
    private void HandleAiming()
    {
-       float hourizontal = Input.GetAxis("Horizontal");
+       float horizontal = Input.GetAxis("Horizontal");
        float vertical = Input.GetAxis("Vertical"); 
-       if (hourizontal != 0 || vertical != 0)
+       if (horizontal != 0 || vertical != 0)
        {
-           arrowDirection = new Vector2(hourizontal, vertical).normalized;
+           arrowDirection = new Vector2(horizontal, vertical).normalized;
        }
    }
     public void shoot()
     {
-       Arrow Arrow = Instantiate(arrowPrefab, lanchPoint.position, Quaternion.identity).GetComponent<Arrow>();//实例化箭矢,发射点，旋转恒定,拿到箭矢脚本
+       Arrow Arrow = Instantiate(arrowPrefab, LaunchPoint.position, Quaternion.identity).GetComponent<Arrow>();//实例化箭矢,发射点，旋转恒定,拿到箭矢脚本
         Arrow.direction = arrowDirection;      
     }
     

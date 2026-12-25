@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Arrow : MonoBehaviour
 {
     public Rigidbody2D rb;
     public Vector2 direction= new Vector2(1, 0);
-    public float lifeSpawn;
+    [FormerlySerializedAs("lifeSpawn")]
+    public float Lifetime;
     public float speed;
     public int damage;
     public LayerMask enemyLayer;
@@ -19,10 +21,10 @@ public class Arrow : MonoBehaviour
     void Start()
     {
         rb.velocity=direction* speed;
-        Destroy(gameObject, lifeSpawn);
-        RatateArrow();
+        Destroy(gameObject, Lifetime);
+        RotateArrow();
     }
-   private void RatateArrow()//旋转箭矢
+   private void RotateArrow()//旋转箭矢
     {
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         transform.rotation =Quaternion.Euler(new Vector3(0, 0, angle));
@@ -33,15 +35,15 @@ public class Arrow : MonoBehaviour
         {
             colision.gameObject.GetComponent<EnemyHealth>().changeHealth(-damage);
             colision.gameObject.GetComponent<EnemyKnockback>().knockback(transform,arrowForce,arrowStunTime );
-            fuzhuo(colision.gameObject.transform);
+            AttachToTarget(colision.gameObject.transform);
         }
         else if ((obstacleLayer.value & (1 << colision.gameObject.layer)) > 0)
         {
-          fuzhuo(colision.gameObject.transform);
+          AttachToTarget(colision.gameObject.transform);
         }
         
     }
-    private void fuzhuo(Transform target)
+    private void AttachToTarget(Transform target)
     {
         // 先停住物理、关掉碰撞器，否则箭矢会被碰撞冲量弹开、还会继续推挤目标
         rb.velocity = Vector2.zero;

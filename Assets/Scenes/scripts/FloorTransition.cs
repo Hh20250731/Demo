@@ -1,17 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class FloorTransition : MonoBehaviour
 {
-    public Collider2D[] bianjiemontens;
-    public Collider2D[] bianjiemontenx;
+    [FormerlySerializedAs("bianjiemontens")]
+    public Collider2D[] VerticalBoundaryColliders;
+    [FormerlySerializedAs("bianjiemontenx")]
+    public Collider2D[] HorizontalBoundaryColliders;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.tag == "Player" )
         {
-            foreach (Collider2D s in bianjiemontens)
+            foreach (Collider2D s in VerticalBoundaryColliders)
             {
                 if (s.enabled == true)
                 {
@@ -23,7 +26,7 @@ public class FloorTransition : MonoBehaviour
                 }
             }
             
-             foreach (Collider2D x in bianjiemontenx)
+             foreach (Collider2D x in HorizontalBoundaryColliders)
               {
                  if (x.enabled == false)
                  {

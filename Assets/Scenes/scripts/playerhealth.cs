@@ -7,7 +7,7 @@ public class PlayerHealth : MonoBehaviour
 {
     public TMP_Text healthText;
     public Animator healthanimotion;
-    private float Timer;
+    private float timer;
 
 
     public void Start()
@@ -35,16 +35,16 @@ public class PlayerHealth : MonoBehaviour
     }
     private void Update()
     {
-        if (Timer > 0)
+        if (timer > 0)
         {
-            Timer -= Time.deltaTime;//倒计时
+            timer -= Time.deltaTime;//倒计时
         }
-        if (Timer <= 0)//治疗冷却时间到
+        if (timer <= 0)//治疗冷却时间到
         {
             if (Input.GetButtonDown("zhiliao"))
             {
-                changeHealth(StarsManager.Instance.zhiliaoshuliang);
-                Timer = StarsManager.Instance.zhiliaocooldown;//重置治疗冷却时间
+                changeHealth(StarsManager.Instance.HealAmount);
+                timer = StarsManager.Instance.HealCooldown;//重置治疗冷却时间
             }
         }
         

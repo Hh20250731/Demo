@@ -20,7 +20,7 @@ public class ShopManager : MonoBehaviour
         for(int i = 0; i <shopItems.Count&& i < shopSlots.Length; i++)//遍历商店物品列表和商店槽位数组，确保不会超出数组的范围
         {
             ShopItem shopItem = shopItems[i];//获取当前的商店物品
-            shopSlots[i].Initalize(shopItem.itemSo);//调用商店槽位的初始化方法，价格已写进 ItemSo，不再单独传入
+            shopSlots[i].Initialize(shopItem.itemSo);//调用商店槽位的初始化方法，价格已写进 ItemSo，不再单独传入
             shopSlots[i].gameObject.SetActive(true);//槽位本身不能被激活，所以要激活槽位的游戏对象
         }
         for (int i = shopItems.Count; i < shopSlots.Length ; i++)//如果商店物品列表的数量小于商店槽位数组的长度，那么将多余的槽位隐藏起来

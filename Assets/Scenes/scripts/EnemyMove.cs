@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class EnemyMove : MonoBehaviour
 {
@@ -9,33 +10,34 @@ public class EnemyMove : MonoBehaviour
     private EnemyState enemyState;
     private Animator anim;
     private bool isAttacking = false;
-    public FindBox FindBox; // 引用子物体上的findbox脚本（攻击范围检测）
+    [FormerlySerializedAs("findbox")]
+    public FindBox DetectionBox; // 引用子物体上的DetectionBox脚本（攻击范围检测）
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
 
-        // 没有手动指定时，自动在子物体上查找findbox
-        if (FindBox == null)
+        // 没有手动指定时，自动在子物体上查找DetectionBox
+        if (DetectionBox == null)
         {
-            FindBox = GetComponentInChildren<FindBox>();
+            DetectionBox = GetComponentInChildren<FindBox>();
         }
 
-        if (FindBox == null)
+        if (DetectionBox == null)
         {
-            Debug.LogWarning("EnemyMove: 没有找到findbox，请把findbox脚本挂到敌人子物体的检测碰撞器上");
+            Debug.LogWarning("EnemyMove: 没有找到DetectionBox，请把 FindBox 脚本挂到敌人子物体的检测碰撞器上");
         }
 
-        changestart(EnemyState.Idle);
+        ChangeState(EnemyState.Idle);
     }
 
     void FixedUpdate()
     {
         if (player == null) return;
 
-        // 玩家是否在检测圈内（由子物体上的findbox触发器检测）
-        bool inRange = FindBox != null && FindBox.isPlayerInRange;
+        // 玩家是否在检测圈内（由子物体上的DetectionBox触发器检测）
+        bool inRange = DetectionBox != null && DetectionBox.isPlayerInRange;
 
         switch (enemyState)
         {
@@ -46,7 +48,7 @@ public class EnemyMove : MonoBehaviour
                 // 玩家进入检测圈，开始追击
                 if (inRange)
                 {
-                    changestart(EnemyState.move);
+                    ChangeState(EnemyState.move);
                 }
                 break;
 
@@ -65,13 +67,13 @@ public class EnemyMove : MonoBehaviour
                 // 玩家离开检测圈，回到待机
                 if (!inRange)
                 {
-                    changestart(EnemyState.Idle);
+                    ChangeState(EnemyState.Idle);
                 }
                 // 玩家还在圈内、但超出攻击距离，继续追击
                 else if (Vector2.Distance(player.position, transform.position)
                          > StarsManager.Instance.enemyAttackRange)
                 {
-                    changestart(EnemyState.move);
+                    ChangeState(EnemyState.move);
                 }
                 break;
         }
@@ -81,10 +83,10 @@ public class EnemyMove : MonoBehaviour
     {
         if (player == null) return;
 
-        // 玩家离开检测圈，回到待机（由findbox触发器检测）
-        if (FindBox == null || !FindBox.isPlayerInRange)
+        // 玩家离开检测圈，回到待机（由DetectionBox触发器检测）
+        if (DetectionBox == null || !DetectionBox.isPlayerInRange)
         {
-            changestart(EnemyState.Idle);
+            ChangeState(EnemyState.Idle);
             return;
         }
 
@@ -94,7 +96,7 @@ public class EnemyMove : MonoBehaviour
         // 进入攻击距离，开始攻击
         if (distanceToPlayer <= StarsManager.Instance.enemyAttackRange)
         {
-            changestart(EnemyState.Attack);
+            ChangeState(EnemyState.Attack);
             return;
         }
 
@@ -130,7 +132,7 @@ public class EnemyMove : MonoBehaviour
         Attack,
     }
 
-    void changestart(EnemyState newstate)
+    void ChangeState(EnemyState newstate)
     {
         if (enemyState == newstate) return; // 避免重复设置相同状态
 

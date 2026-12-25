@@ -15,7 +15,7 @@ public class ShopSlot : MonoBehaviour, IPointerEnterHandler,IPointerExitHandler,
     [SerializeField]private ShopManager shopManager;
     public int Price;//保留以兼容场景序列化，运行时由 ItemSo.price 赋值
     public ShopInfo shopInfo;//用于在商店界面展示物品信息
-    public void Initalize(ItemSo itemSo)//初始化商店物品栏位，价格从 ItemSo 中读取
+    public void Initialize(ItemSo itemSo)//初始化商店物品栏位，价格从 ItemSo 中读取
     {
         this.itemSo = itemSo;
         itemImage.sprite = itemSo.itemIcon;

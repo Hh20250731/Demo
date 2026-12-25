@@ -27,7 +27,7 @@ public class SkillManager : MonoBehaviour
                 StarsManager.Instance.UpdateAttack(1);
                 break;
             case "zhiliaoshu":
-                StarsManager.Instance.Updatezhiliaoshuliang(1);
+                StarsManager.Instance.UpdateHealAmount(1);
                 break;
             default:
                 Debug.Log("No effect for skill: " + skillName);
