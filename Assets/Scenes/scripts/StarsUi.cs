@@ -5,7 +5,7 @@ using TMPro;
 public class StarsUi : MonoBehaviour
 {
     [FormerlySerializedAs("startslot")]
-    public GameObject[] StatSlots;//存放所有属性槽位的数组
+    public GameObject[] StatSlots;
     public CanvasGroup canvasGroup;
     public bool isStatsOpen;
     public SkillUI SkillUI;
@@ -49,7 +49,7 @@ public class StarsUi : MonoBehaviour
 
     public void UpdateDamage()
     {
-        StatSlots[0].GetComponentInChildren<TMP_Text>().text = "攻击力:" + StarsManager.Instance.playerAttackDamage;//拿到子类，TMP_Text组件，修改文本内容
+        StatSlots[0].GetComponentInChildren<TMP_Text>().text = "攻击力:" + StarsManager.Instance.playerAttackDamage;
     }
 
     public void UpdateSpeed()

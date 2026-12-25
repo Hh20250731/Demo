@@ -9,14 +9,13 @@ public class PlayerHealth : MonoBehaviour
     public Animator healthanimotion;
     private float timer;
 
-
     public void Start()
     {
         //当前生命值统一由 StarsManager 管理，出生时回满
         StarsManager.Instance.playerCurrentHealth = StarsManager.Instance.playerMaxHealth;
         healthText.text="PH"+StarsManager.Instance.playerCurrentHealth+ "/" + StarsManager.Instance.playerMaxHealth;
     }
-    public void changeHealth(int amount)//玩家扣血或回血，amount为负数表示扣血，为正数表示回血
+    public void ChangeHealth(int amount)// amount 为负表示扣血，为正表示回血
     {
         if(StarsManager.Instance.playerCurrentHealth + amount > StarsManager.Instance.playerMaxHealth)
         {
@@ -37,22 +36,17 @@ public class PlayerHealth : MonoBehaviour
     {
         if (timer > 0)
         {
-            timer -= Time.deltaTime;//倒计时
+            timer -= Time.deltaTime;
         }
-        if (timer <= 0)//治疗冷却时间到
+        if (timer <= 0)
         {
             if (Input.GetButtonDown("zhiliao"))
             {
-                changeHealth(StarsManager.Instance.HealAmount);
-                timer = StarsManager.Instance.HealCooldown;//重置治疗冷却时间
+                ChangeHealth(StarsManager.Instance.HealAmount);
+                timer = StarsManager.Instance.HealCooldown;
             }
         }
-        
-   
+
     }
-   
+
 }
-
-
-  
-

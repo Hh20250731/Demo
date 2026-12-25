@@ -11,14 +11,13 @@ public class EnemyMove : MonoBehaviour
     private Animator anim;
     private bool isAttacking = false;
     [FormerlySerializedAs("findbox")]
-    public FindBox DetectionBox; // 引用子物体上的DetectionBox脚本（攻击范围检测）
+    public FindBox DetectionBox; // 子物体上的感知触发器，留空时自动查找
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
 
-        // 没有手动指定时，自动在子物体上查找DetectionBox
         if (DetectionBox == null)
         {
             DetectionBox = GetComponentInChildren<FindBox>();
@@ -36,16 +35,14 @@ public class EnemyMove : MonoBehaviour
     {
         if (player == null) return;
 
-        // 玩家是否在检测圈内（由子物体上的DetectionBox触发器检测）
         bool inRange = DetectionBox != null && DetectionBox.isPlayerInRange;
 
         switch (enemyState)
         {
             case EnemyState.Idle:
-                // Idle状态下不移动，等待玩家进入检测圈
+
                 rb.velocity = Vector2.zero;
 
-                // 玩家进入检测圈，开始追击
                 if (inRange)
                 {
                     ChangeState(EnemyState.move);
@@ -53,23 +50,22 @@ public class EnemyMove : MonoBehaviour
                 break;
 
             case EnemyState.move:
-                // 追击玩家
+
                 chasePlayer();
                 break;
 
             case EnemyState.Attack:
-                // 攻击状态下停止移动
+
                 rb.velocity = Vector2.zero;
 
-                // 攻击未完成时不能切换状态
+                // 攻击动画未结束时锁定状态，避免打断
                 if (isAttacking) break;
 
-                // 玩家离开检测圈，回到待机
                 if (!inRange)
                 {
                     ChangeState(EnemyState.Idle);
                 }
-                // 玩家还在圈内、但超出攻击距离，继续追击
+
                 else if (Vector2.Distance(player.position, transform.position)
                          > StarsManager.Instance.enemyAttackRange)
                 {
@@ -83,43 +79,38 @@ public class EnemyMove : MonoBehaviour
     {
         if (player == null) return;
 
-        // 玩家离开检测圈，回到待机（由DetectionBox触发器检测）
         if (DetectionBox == null || !DetectionBox.isPlayerInRange)
         {
             ChangeState(EnemyState.Idle);
             return;
         }
 
-        // 求出与玩家的距离
         float distanceToPlayer = Vector2.Distance(player.position, transform.position);
 
-        // 进入攻击距离，开始攻击
         if (distanceToPlayer <= StarsManager.Instance.enemyAttackRange)
         {
             ChangeState(EnemyState.Attack);
             return;
         }
 
-        // 翻转朝向玩家（只在需要朝向改变时翻转）
         if ((player.transform.position.x < transform.position.x && transform.localScale.x > 0) ||
             (player.transform.position.x > transform.position.x && transform.localScale.x < 0))
         {
             Flip();
         }
 
-        // 向玩家移动
         Vector2 direction = (player.position - transform.position).normalized;
         rb.velocity = direction * StarsManager.Instance.enemySpeed;
     }
 
-    public void Flip()//翻转
+    public void Flip()
     {
         Vector3 scale = transform.localScale;
         scale.x *= -1;
         transform.localScale = scale;
     }
 
-    // 动画事件调用：攻击动画播完时解除锁定
+    // 由攻击动画事件调用，解除攻击状态锁定
     public void AttackEnd()
     {
         isAttacking = false;

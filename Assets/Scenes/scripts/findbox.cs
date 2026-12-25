@@ -8,7 +8,7 @@ public class FindBox : MonoBehaviour
 {
     public bool isPlayerInRange { get; private set; }
 
-    private void OnTriggerEnter2D(Collider2D collision)//OnTriggerEnter2D和OncollisionEnter2D的区别是前者是触发器碰撞器，后者是普通碰撞器
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
@@ -16,7 +16,7 @@ public class FindBox : MonoBehaviour
         }
     }
 
-    private void OnTriggerExit2D(Collider2D collision)//玩家离开攻击范围
+    private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {

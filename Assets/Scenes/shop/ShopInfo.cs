@@ -1,29 +1,29 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;//TextMeshPro
+using System.Linq;
 using TMPro;
 using UnityEngine;
 public class ShopInfo : MonoBehaviour
 {
    public CanvasGroup canvasGroup;
     public TMP_Text shopName;
-    public TMP_Text shopDescription;//描述
+    public TMP_Text shopDescription;
     [Header("属性")]
     public TMP_Text[] stats;
-    private RectTransform rectTransform;//RectTransform是比普通Transform更多可控制的属性，一般常用于canvas UI元素的控制
+    private RectTransform rectTransform;
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
     }
-    public void ShowItemInfo(ItemSo itemSo)//展示
+    public void ShowItemInfo(ItemSo itemSo)
     {
         canvasGroup.alpha = 1;
         shopName.text = itemSo.itemName;
         shopDescription.text = itemSo.itemDescription;
-        List<string> statList = new List<string>();//动态扩容，方便展示不同数量属性
+        List<string> statList = new List<string>();
         if(itemSo.CurrentHealth>0)
         {
-            statList.Add("当前生命值:+" + itemSo.CurrentHealth);//自动转换为字符串
+            statList.Add("当前生命值:+" + itemSo.CurrentHealth);
         }
         if(itemSo.MaxHealth>0)
         {
@@ -51,7 +51,7 @@ public class ShopInfo : MonoBehaviour
         }
         for(int i = 0; i < stats.Length; i++)
         {
-            if (i < statList.Count)//把两个遍历合成一个
+            if (i < statList.Count)
             {
                 stats[i].text = statList[i];
                 stats[i].gameObject.SetActive(true);
@@ -62,15 +62,15 @@ public class ShopInfo : MonoBehaviour
             }
         }
     }
-    public void HideItemInfo()//隐藏
+    public void HideItemInfo()
     {
         canvasGroup.alpha = 0;
     }
-    public void FollowMouse()//跟随鼠标
+    public void FollowMouse()
     {
-        Vector3 mousePosition = Input.mousePosition;//获取鼠标位置
-        Vector3 offset = new Vector3(-150f, -10f, 0f);//偏移量，避免遮挡
-        rectTransform.position = mousePosition + offset;//设置位置
+        Vector3 mousePosition = Input.mousePosition;
+        Vector3 offset = new Vector3(-150f, -10f, 0f);// 浮窗相对鼠标偏移，避免遮挡指针
+        rectTransform.position = mousePosition + offset;
     }
 
 }

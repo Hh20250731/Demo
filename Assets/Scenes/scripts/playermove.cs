@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-
 public class PlayerMove : MonoBehaviour
 {
     public Rigidbody2D rb;
@@ -11,7 +10,7 @@ public class PlayerMove : MonoBehaviour
     public float vertical;
     private bool isknockback;
     public float stunTime=0.5f;
-    public PlayerCombat PlayerCombat;//引用攻击脚本
+    public PlayerCombat PlayerCombat;
     private void Update()
     {
         if (Input.GetButtonDown("slash"))
@@ -19,7 +18,7 @@ public class PlayerMove : MonoBehaviour
     }
     void FixedUpdate()
     {
-        if (isknockback==false)//非击退
+        if (isknockback==false)
         {
             horizontal = Input.GetAxis("Horizontal");
             vertical = Input.GetAxis("Vertical");
@@ -33,29 +32,27 @@ public class PlayerMove : MonoBehaviour
 
         {
             Flip();
-        }        
+        }
     }
-        public void Flip()//翻转函数
+        public void Flip()
     {
-       
-        Vector3 scale = transform.localScale;//获取当前物体的缩放值
+
+        Vector3 scale = transform.localScale;
         scale.x *= -1;
-        transform.localScale = scale;//将缩放值赋给物体，实现翻转
+        transform.localScale = scale;
     }
-     public void knockback(Transform enemy, float Force, float stunTime)//击退函数
+     public void Knockback(Transform enemy, float Force, float stunTime)
      {
          isknockback = true;
          Vector2 difference = (transform.position - enemy.position).normalized;
          rb.velocity = difference * Force;
-         StartCoroutine(knockbackcounter(stunTime));
+         StartCoroutine(KnockbackCounter(stunTime));
      }
-    IEnumerator knockbackcounter(float stunTime)//协程
-         { 
+    IEnumerator KnockbackCounter(float stunTime)
+         {
           yield return new WaitForSeconds(stunTime);
          rb.velocity = Vector2.zero;
          isknockback = false;
           }
-
-
 
 }

@@ -4,7 +4,7 @@ using UnityEngine;
 /// 丢弃功能：从槽位扣减物品，并在玩家脚边生成一个可再次拾取的地面掉落物。
 /// 掉落物的结构复刻场景里预放的 Loot，保证拾取动画和判定区一致。
 /// </summary>
-[RequireComponent(typeof(InventoryManager))]//挂载此脚本的物体必须有 InventoryManager 组件，如果没有则自动添加
+[RequireComponent(typeof(InventoryManager))]
 public class InventoryDropper : MonoBehaviour
 {
     [Header("丢弃设置")]

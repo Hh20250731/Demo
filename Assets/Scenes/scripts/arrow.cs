@@ -14,7 +14,7 @@ public class Arrow : MonoBehaviour
     public LayerMask enemyLayer;
     public LayerMask obstacleLayer;
     public SpriteRenderer spriteRenderer;
-   // public Sprite arrowSprite;
+
     public float arrowForce;
     public float arrowStunTime;
 
@@ -24,32 +24,32 @@ public class Arrow : MonoBehaviour
         Destroy(gameObject, Lifetime);
         RotateArrow();
     }
-   private void RotateArrow()//旋转箭矢
+   private void RotateArrow()
     {
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         transform.rotation =Quaternion.Euler(new Vector3(0, 0, angle));
     }
-    private void OnCollisionEnter2D(Collision2D colision)//碰撞检测
+    private void OnCollisionEnter2D(Collision2D colision)
     {
-        if ((enemyLayer.value & (1 << colision.gameObject.layer)) > 0)//把数字1二进制左移6位，得到64，enemyLayer.value是64，64&64=64>0,说明碰撞的物体是敌人
+        if ((enemyLayer.value & (1 << colision.gameObject.layer)) > 0)// 位运算判断碰撞对象是否属于敌人层
         {
-            colision.gameObject.GetComponent<EnemyHealth>().changeHealth(-damage);
-            colision.gameObject.GetComponent<EnemyKnockback>().knockback(transform,arrowForce,arrowStunTime );
+            colision.gameObject.GetComponent<EnemyHealth>().ChangeHealth(-damage);
+            colision.gameObject.GetComponent<EnemyKnockback>().Knockback(transform,arrowForce,arrowStunTime );
             AttachToTarget(colision.gameObject.transform);
         }
         else if ((obstacleLayer.value & (1 << colision.gameObject.layer)) > 0)
         {
           AttachToTarget(colision.gameObject.transform);
         }
-        
+
     }
     private void AttachToTarget(Transform target)
     {
         // 先停住物理、关掉碰撞器，否则箭矢会被碰撞冲量弹开、还会继续推挤目标
         rb.velocity = Vector2.zero;
-        rb.isKinematic = true;//停止物理模拟
-        GetComponent<Collider2D>().enabled = false;//关闭碰撞器,防止箭矢之间碰撞
-        //spriteRenderer.sprite = arrowSprite;
+        rb.isKinematic = true;
+        GetComponent<Collider2D>().enabled = false;
+
         transform.SetParent(target);
     }
 }

@@ -7,7 +7,7 @@ public class SkillManager : MonoBehaviour
     private void OnEnable()
     {
         SkillSlot.OnAbilityPOintSpent += HandleAbilitypointSpent;
-       
+
     }
     private void OnDisable()
     {

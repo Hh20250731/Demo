@@ -25,7 +25,7 @@ public class FloorTransition : MonoBehaviour
                     s.enabled = true;
                 }
             }
-            
+
              foreach (Collider2D x in HorizontalBoundaryColliders)
               {
                  if (x.enabled == false)
@@ -36,8 +36,7 @@ public class FloorTransition : MonoBehaviour
                 {
                     x.enabled = false;
                 }
-              }            
-
+              }
 
             collision.gameObject.GetComponent<SpriteRenderer>().sortingOrder = 15;
         }

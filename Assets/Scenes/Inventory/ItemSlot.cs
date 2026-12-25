@@ -11,25 +11,22 @@ public class ItemSlot : MonoBehaviour
     public int quantity;
    public Image itemImage;
    public TMP_Text quantityText;
-   public InventoryManager inventoryManager;//用于在背包界面持有物品，方便把拾取的道具加入背包
-    
-
+   public InventoryManager inventoryManager;
 
     private void Awake()
     {
         inventoryManager = GetComponentInParent<InventoryManager>();
-       
-        UpdateUI();//空槽位在开始时隐藏图标
+
+        UpdateUI();
     }
-  
 
     public void UpdateUI()
     {
-        bool hasItem = itemSo != null;//通过判断itemSo是否为null，确定槽位是否有物品
+        bool hasItem = itemSo != null;
         if (hasItem)
         {
             itemImage.sprite = itemSo.itemIcon;
-            itemImage.gameObject.SetActive(hasItem);//enable和disable只能控制组件的启用和禁用，而SetActive可以控制整个游戏对象的启用和禁用
+            itemImage.gameObject.SetActive(hasItem);
         }
         if(quantityText != null)
         {
@@ -43,5 +40,4 @@ public class ItemSlot : MonoBehaviour
         }
     }
 
-    
 }

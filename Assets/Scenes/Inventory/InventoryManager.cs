@@ -6,10 +6,10 @@ using TMPro;
 /// 输入交给 InventoryInput，丢弃交给 InventoryDropper。
 /// </summary>
 [RequireComponent(typeof(InventoryInput))]
-[RequireComponent(typeof(InventoryDropper))]//RequireComponent 是一个特性，表示这个类依赖于 InventoryInput 和 InventoryDropper 组件，如果挂载这个脚本的 GameObject 没有这两个组件，Unity 会自动添加它们
+[RequireComponent(typeof(InventoryDropper))]
 public class InventoryManager : MonoBehaviour
 {
-    public static InventoryManager Instance { get; private set; }//单例模式，确保全局只有一个 InventoryManager 实例，方便其他脚本访问背包数据
+    public static InventoryManager Instance { get; private set; }
 
     // ===== 以下 4 个字段在场景里已序列化，字段名和类型不能改，否则引用丢失 =====
     public ItemSlot[] itemSlots;
@@ -43,17 +43,15 @@ public class InventoryManager : MonoBehaviour
 
     private void OnEnable()
     {
-       
 
-        Loot.OnItemLooted += AddItem;//Loot是静态类，OnItemLooted是静态事件，AddItem是实例方法，使用+=订阅事件，当事件触发时调用AddItem方法
+        Loot.OnItemLooted += AddItem;
     }
 
     private void OnDisable()
     {
-      
+
         Loot.OnItemLooted -= AddItem;
     }
-    
 
     private void OnDestroy()
     {
@@ -89,7 +87,7 @@ public class InventoryManager : MonoBehaviour
         {
             if (slot == null)
                 continue;
-            // 有空槽位，或者同种物品还能继续堆叠，就还能拾取
+
             if (slot.itemSo == null || (slot.itemSo == itemSo && slot.quantity < slot.itemSo.stackSize))
                 return true;
         }
@@ -101,30 +99,29 @@ public class InventoryManager : MonoBehaviour
     /// </summary>
     public void AddItem(ItemSo itemSo, int quantity)
     {
-        if (!CanAddItem(itemSo, quantity))//防御性编程，防止事件被触发时背包已满，导致物品丢失
+        if (!CanAddItem(itemSo, quantity))// 背包已满时拒绝入包，避免物品凭空消失
             return;
 
         if (itemSo.isGold)
         {
             gold += quantity;
-  
+
             return;
         }
 
-        //先找已有的同类物品叠加数量
         foreach (var slot in itemSlots)
         {
-            if (slot.itemSo == itemSo && slot.quantity < slot.itemSo.stackSize)//如果槽位的物品和拾取的物品相同且数量未达到最大堆叠数
+            if (slot.itemSo == itemSo && slot.quantity < slot.itemSo.stackSize)
             {
                 slot.quantity += quantity;
                 slot.UpdateUI();
                 return;
             }
         }
-        //再找第一个空槽位
+
         foreach (var slot in itemSlots)
         {
-            if (slot.itemSo == null)//如果槽位的物品为空
+            if (slot.itemSo == null)
             {
                 slot.itemSo = itemSo;
                 slot.quantity = quantity;

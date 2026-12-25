@@ -16,7 +16,6 @@ public class ExpManager : MonoBehaviour
     public int points=0;
     public static event Action<int> OnLevelUp;
 
-
     private void Start()
     {
         UpdateExpUI();
@@ -45,7 +44,7 @@ public class ExpManager : MonoBehaviour
         Level++;
         currentExp -= expToNextLevel;
         expToNextLevel=Mathf.RoundToInt(expToNextLevel * expToLevelSpeed);
-        OnLevelUp?.Invoke(1);//发出广播，方便其他脚本监听升级事件做出相应的处理
+        OnLevelUp?.Invoke(1);// 升级广播，供技能树发放技能点
     }
     public void UpdateExpUI()
     {

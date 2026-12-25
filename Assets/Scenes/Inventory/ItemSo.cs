@@ -2,12 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Item", menuName = "Inventory/Item")]//CreateAssetMenu  用于在Unity中创建自定义的ScriptableObject资产
+[CreateAssetMenu(fileName = "New Item", menuName = "Inventory/Item")]
 public class ItemSo :ScriptableObject
 {
     public string itemName;
     public Sprite itemIcon;
-    [TextArea]public string itemDescription;//TextArea  专门用于在Inspector中显示多行文本
+    [TextArea]public string itemDescription;
     [Header("Item Properties")]
     public bool isGold;
     public int stackSize=3;
@@ -21,5 +21,3 @@ public class ItemSo :ScriptableObject
     public int AttackSpeed;    // 攻击冷却减免变化量（秒）
     public float duration;     // 增益持续时间（秒），0 表示永久生效
 }
-  
-

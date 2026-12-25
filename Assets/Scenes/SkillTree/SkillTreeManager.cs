@@ -5,17 +5,17 @@ using TMPro;
 
 public class SkillTreeManager : MonoBehaviour
 {
-    public List<SkillSlot> skillSlots;//技能槽列表
-    public TMP_Text pointsText;//点数文本
-    public int availablePoints;//可用点数
+    public List<SkillSlot> skillSlots;
+    public TMP_Text pointsText;
+    public int availablePoints;
 
-    private void OnEnable()//订阅事件
+    private void OnEnable()
     {
         SkillSlot.OnAbilityPOintSpent += HandleAbilitypointSpent;
         SkillSlot.OnSkillMaxed += HandleSkillMaxed;
-        ExpManager.OnLevelUp += AddPoints;//加点文本调用
+        ExpManager.OnLevelUp += AddPoints;
     }
-    private void OnDisable()//取消订阅事件
+    private void OnDisable()
     {
         SkillSlot.OnAbilityPOintSpent -= HandleAbilitypointSpent;
         SkillSlot.OnSkillMaxed -= HandleSkillMaxed;
@@ -25,30 +25,30 @@ public class SkillTreeManager : MonoBehaviour
     {
        foreach (SkillSlot slot in skillSlots)
         {
-            slot.skillButton.onClick.AddListener(() =>CheckPoints(slot));//为每个技能槽的按钮添加点击事件监听器
+            slot.skillButton.onClick.AddListener(() =>CheckPoints(slot));
         }
-       AddPoints(0);//初始化点数文本
+       AddPoints(0);
     }
-    private void CheckPoints(SkillSlot skillSlot)//检查点数是否足够
+    private void CheckPoints(SkillSlot skillSlot)
     {
         if (availablePoints > 0)
         {
             skillSlot.UpgradeSkill();
         }
     }
-    public void AddPoints(int points)//通过事件广播来传入参数
+    public void AddPoints(int points)
     {
         availablePoints += points;
         pointsText.text = " Points:" + availablePoints.ToString();
     }
-    private void HandleAbilitypointSpent(SkillSlot skillSlot)//处理技能点数消耗事件
+    private void HandleAbilitypointSpent(SkillSlot skillSlot)
     {
        if(availablePoints > 0)
        {
-           AddPoints(-1);//减少可用点数
+           AddPoints(-1);
         }
     }
-    private void HandleSkillMaxed(SkillSlot skillSlot)//处理技能升级完成事件
+    private void HandleSkillMaxed(SkillSlot skillSlot)
     {
         foreach (SkillSlot slot in skillSlots)
         {
@@ -56,5 +56,5 @@ public class SkillTreeManager : MonoBehaviour
             slot.Unlock();
         }
     }
-   
+
 }

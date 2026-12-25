@@ -4,12 +4,12 @@ using System.Collections.Generic;
 using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 /// <summary>
-///打开商店
+/// 靠近商店触发区时开关面板，并广播开关状态
 /// </summary>
 public class ShopOpen : MonoBehaviour
 {
 
-    public static event Action<ShopManager, bool> shopChanged;//Action是一个委托类型，表示一个没有返回值的方法,
+    public static event Action<ShopManager, bool> shopChanged;
     public CanvasGroup canvasGroup;
     public bool isShopOpen=false;
     private bool isPlayerInRange;
@@ -18,19 +18,19 @@ public class ShopOpen : MonoBehaviour
     public ShopManager shopManager;
 
     public void Update()
-    {              
+    {
        if (SkillUI.isSkillOpen == true)
              return;
        if(statsUi.isStatsOpen == true)
             return;
-      
+
         if (isPlayerInRange && Input.GetButtonDown("openShop")&& !isShopOpen)
         {
             Time.timeScale = 0f;
             canvasGroup.alpha = 1f;
             canvasGroup.blocksRaycasts = true;
             isShopOpen = true;
-            shopChanged?.Invoke(shopManager, true);//this表示当前的ShopManager对象，true表示商店已经打开
+            shopChanged?.Invoke(shopManager, true);
         }
         else if(isPlayerInRange && Input.GetButtonDown("openShop")&& isShopOpen)
         {
@@ -38,7 +38,7 @@ public class ShopOpen : MonoBehaviour
             canvasGroup.alpha = 0f;
             canvasGroup.blocksRaycasts = false;
             isShopOpen = false;
-            shopChanged?.Invoke(shopManager, false);//this表示当前的ShopManager对象，false表示商店已经关闭
+            shopChanged?.Invoke(shopManager, false);
         }
     }
 
@@ -48,6 +48,6 @@ public class ShopOpen : MonoBehaviour
     }
     public void OnTriggerExit2D(Collider2D collision)
     {
-        isPlayerInRange=false;        
+        isPlayerInRange=false;
     }
 }

@@ -10,7 +10,7 @@ public class Loot : MonoBehaviour
    public Animator animator;
    public int quantity;
 
-   public static event Action<ItemSo, int> OnItemLooted;//声明一个静态事件，传递物品信息和数量，Action是一个委托类型，表示无返回值的方法，可以传递参数
+   public static event Action<ItemSo, int> OnItemLooted;
    private bool looted;
 
    [Header("拾取延迟（秒）")]
@@ -22,7 +22,7 @@ public class Loot : MonoBehaviour
        spawnTime = Time.time;
    }
     private void OnValidate()
-    { 
+    {
         if (itemSo == null)
         {
             return;
@@ -54,7 +54,7 @@ public class Loot : MonoBehaviour
         if (InventoryManager.Instance != null && !InventoryManager.Instance.CanAddItem(itemSo, quantity))
             return;
 
-        looted = true;//防止玩家身上有多个碰撞体时重复拾取
+        looted = true;// 防止多碰撞体重复拾取
 
         // 拾取成功后销毁地面物体，否则图标会一直留在地上
         // 有动画就播放拾取动画（原场景的掉落物），没有动画直接销毁（丢弃生成的）
@@ -68,6 +68,6 @@ public class Loot : MonoBehaviour
             Destroy(gameObject);
         }
 
-        OnItemLooted?.Invoke(itemSo, quantity);//调用事件，传递物品信息和数量,？是空条件运算符，表示如果事件不为空则调用，否则不调用
+        OnItemLooted?.Invoke(itemSo, quantity);
     }
 }
