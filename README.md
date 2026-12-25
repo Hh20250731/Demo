@@ -73,7 +73,7 @@ Assets/Scenes/
 ├── shop/                      # 商店系统
 │   ├── ShopManager.cs         # 货架初始化、买入、卖出（含 ShopItem 定义）
 │   ├── ShopOpen.cs            # 触发区检测、商店面板开关与状态广播
-│   ├── shopslot.cs            # 商品槽位初始化、点击购买、悬停回调
+│   ├── ShopSlot.cs            # 商品槽位初始化、点击购买、悬停回调
 │   ├── ShopInfo.cs            # 鼠标跟随的物品详情浮窗
 │   └── UseItem.cs             # 道具属性应用与限时增益回滚
 ├── SkillTree/                 # 技能树系统
@@ -81,22 +81,22 @@ Assets/Scenes/
 │   ├── SkillSlot.cs           # 技能槽：前置依赖、等级、锁定 / 解锁
 │   ├── SkillTreeManager.cs    # 技能点分配、升级解锁、点数 UI
 │   ├── SkillManager.cs        # 将技能加点映射为角色属性变化
-│   └── skillui.cs             # 技能面板开关与暂停控制
+│   └── SkillUI.cs             # 技能面板开关与暂停控制
 └── scripts/                   # 角色、敌人与通用成长
     ├── StarsManager.cs        # 全局数值中心（单例）：属性 / 战斗参数
     ├── StarsUi.cs             # 属性面板 UI
     ├── ExpManager.cs          # 经验、等级、升级事件
-    ├── playermove.cs          # 玩家移动、翻转、受击击退
-    ├── player_combat.cs       # 近战攻击冷却、动画事件命中判定
-    ├── player_Bow.cs          # 弓箭瞄准与发射
-    ├── playerhealth.cs        # 玩家生命值、受伤、治疗技能
-    ├── arrow.cs               # 箭矢飞行、碰撞、命中附着
-    ├── enemy_move.cs          # 敌人 Idle / move / Attack 状态机
-    ├── enemy_combat.cs        # 敌人攻击范围判定与扣血击退
-    ├── enemy_health.cs        # 敌人生命值、死亡经验广播
-    ├── enemy_knockback.cs     # 敌人受击击退协程
-    ├── findbox.cs             # 敌人感知玩家的独立触发器
-    └── shanglou.cs            # 上楼场景：边界碰撞与渲染层级切换
+    ├── PlayerMove.cs          # 玩家移动、翻转、受击击退
+    ├── PlayerCombat.cs       # 近战攻击冷却、动画事件命中判定
+    ├── PlayerBow.cs          # 弓箭瞄准与发射
+    ├── PlayerHealth.cs        # 玩家生命值、受伤、治疗技能
+    ├── Arrow.cs               # 箭矢飞行、碰撞、命中附着
+    ├── EnemyMove.cs          # 敌人 Idle / move / Attack 状态机
+    ├── EnemyCombat.cs        # 敌人攻击范围判定与扣血击退
+    ├── EnemyHealth.cs        # 敌人生命值、死亡经验广播
+    ├── EnemyKnockback.cs     # 敌人受击击退协程
+    ├── FindBox.cs             # 敌人感知玩家的独立触发器
+    └── FloorTransition.cs            # 上楼场景：边界碰撞与渲染层级切换
 ```
 
 ---
@@ -110,7 +110,7 @@ Assets/Scenes/
 | 事件 | 发布者 | 订阅者 | 作用 |
 | :--- | :--- | :--- | :--- |
 | `OnItemLooted` | `Loot` | `InventoryManager` | 地面拾取 → 入包 |
-| `OnEnemyDefeated` | `enemy_health` | `ExpManager.GainExp` | 击杀敌人 → 获得经验 |
+| `OnEnemyDefeated` | `EnemyHealth` | `ExpManager.GainExp` | 击杀敌人 → 获得经验 |
 | `OnLevelUp` | `ExpManager` | `SkillTreeManager` | 升级 → 发放技能点 |
 | `OnAbilityPOintSpent` | `SkillSlot` | `SkillTreeManager` / `SkillManager` | 加点 → 扣点 + 属性生效 |
 | `OnSkillMaxed` | `SkillSlot` | `SkillTreeManager` | 技能满级 → 解锁后继技能 |
@@ -126,7 +126,7 @@ flowchart LR
     IM -->|ApplyItem| UI["UseItem<br/>属性与限时增益"]
     UI -->|数值变更| ST["StarsManager<br/>全局数值中心"]
 
-    EH["enemy_health<br/>敌人死亡"] -->|OnEnemyDefeated| EM["ExpManager<br/>经验 / 升级"]
+    EH["EnemyHealth<br/>敌人死亡"] -->|OnEnemyDefeated| EM["ExpManager<br/>经验 / 升级"]
     EM -->|OnLevelUp| STM["SkillTreeManager<br/>技能点"]
     STM --> SS["SkillSlot<br/>前置 / 等级"]
     SS -->|OnAbilityPOintSpent| SKM["SkillManager<br/>技能效果"]
@@ -148,9 +148,9 @@ flowchart LR
 
 ### 4. 有限状态机 + 动画事件
 
-- `enemy_move` 定义 `Idle / move / Attack` 三态，由子物体 `findbox` 的独立触发器检测玩家，进入攻击距离后切换状态并由动画事件 `AttackEnd` 解除攻击锁定
-- `player_combat` 通过动画事件 `AttackHitEvent` 在挥砍动画的指定帧做 `OverlapCircleAll` 范围判定，保证伤害与视觉同步
-- 命中统一走「扣血 + 击退协程」：`enemy_knockback` / `playermove.knockback` 临时禁用移动脚本、施加冲量、等待硬直后恢复
+- `EnemyMove` 定义 `Idle / move / Attack` 三态，由子物体 `FindBox` 的独立触发器检测玩家，进入攻击距离后切换状态并由动画事件 `AttackEnd` 解除攻击锁定
+- `PlayerCombat` 通过动画事件 `AttackHitEvent` 在挥砍动画的指定帧做 `OverlapCircleAll` 范围判定，保证伤害与视觉同步
+- 命中统一走「扣血 + 击退协程」：`EnemyKnockback` / `PlayerMove.Knockback` 临时禁用移动脚本、施加冲量、等待硬直后恢复
 
 ### 5. 背包职责分离
 
@@ -169,6 +169,13 @@ flowchart LR
 - **空槽清理**：物品用完时清空 sprite 并隐藏图标，防止残留旧图标
 - **防御性校验**：`CanAddItem` 先于 `AddItem`、购买前校验金币与容量、`Awake` 自动补齐缺失组件
 
+### 7. 命名规范与 Unity 序列化兼容
+
+- 类名与文件名统一为 `PascalCase`，每个脚本的文件名与其主类名严格一致
+- 方法名与私有字段按 C# 惯例统一；`Attack` / `AttackHitEvent` / `AttackEnd` 等方法由 Animator 动画事件按字符串绑定，保留原名以免破坏动画配置
+- 对已在场景中序列化的字段（如 `HealAmount`、`HealCooldown`、`StatSlots`、`LaunchPoint`、`DetectionBox`、`VerticalBoundaryColliders`、`playerCombat` 等）使用 `[FormerlySerializedAs]` 标注旧字段名，重命名后可平滑读取旧场景与预制体上的 Inspector 数据，不丢失引用
+- 注释只保留设计意图、数据契约与边界约束（如动画绑定路径、拾取延迟、满包不吞物），删除解释基础语法的冗余注释
+
 ---
 
 ## 🚀 接入说明
@@ -181,9 +188,9 @@ flowchart LR
    - Axis：`Horizontal`、`Vertical`
    - Button：`slash`、`shoot`、`zhiliao`、`openShop`、`openSkill`、`openStats`
 4. **场景约定**：
-   - 玩家对象打上 `Player` Tag，并挂载 `Rigidbody2D`、`Animator`、`playermove`、`player_combat`、`playerhealth`、`player_Bow`，并为弓箭设置发射点
-   - 敌人挂 `Rigidbody2D`、`Animator`、`enemy_move`、`enemy_combat`、`enemy_health`、`enemy_knockback`，子物体挂 `findbox` 与 Trigger 碰撞器
-   - 箭矢 Prefab 挂 `arrow`，通过 Inspector 配置 `enemyLayer` / `obstacleLayer`
+   - 玩家对象打上 `Player` Tag，并挂载 `Rigidbody2D`、`Animator`、`PlayerMove`、`PlayerCombat`、`PlayerHealth`、`PlayerBow`，并为弓箭设置发射点
+   - 敌人挂 `Rigidbody2D`、`Animator`、`EnemyMove`、`EnemyCombat`、`EnemyHealth`、`EnemyKnockback`，子物体挂 `FindBox` 与 Trigger 碰撞器
+   - 箭矢 Prefab 挂 `Arrow`，通过 Inspector 配置 `enemyLayer` / `obstacleLayer`
    - 全局数值与背包各挂载一份 `StarsManager` / `InventoryManager`，通过 Inspector 关联 UI 引用
 5. **数据资产**：在 Project 面板右键创建 `Inventory/Item`（`ItemSo`）与 `SkillTree/Skill`（`SkillSo`）资产，填入数值后拖入对应槽位与商店列表。
 
